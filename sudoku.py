@@ -199,7 +199,9 @@ def _iter_solutions(board):
     yield from rec(b0, cand)
 
 
-def solve(board):
+def solve(
+    board: str | list[int] | tuple[int, ...],
+) -> list[int] | None:
     """Return one solution as a new list of 81 ints, or None if unsolvable.
 
     Accepts a string, list, or tuple; the input is never mutated.
@@ -209,7 +211,10 @@ def solve(board):
     return None
 
 
-def count_solutions(board, limit=2):
+def count_solutions(
+    board: str | list[int] | tuple[int, ...],
+    limit: int = 2,
+) -> int:
     """Count solutions, stopping at limit. Returns min(#solutions, limit).
 
     count_solutions(puzzle) == 1 means the puzzle has a unique solution;
@@ -223,7 +228,9 @@ def count_solutions(board, limit=2):
     return n
 
 
-def validate_solution(board):
+def validate_solution(
+    board: str | list[int] | tuple[int, ...],
+) -> bool:
     """True if board is a fully filled, constraint-valid grid."""
     try:
         b = _as_board(board)
